@@ -67,7 +67,7 @@ enabled = true
         expected = [[1, 'sqlite', 'legacy'], [2, 'duckdb-1.5.6', 'warehouse'], [3, 'parquet-1.5.6', 'archive']]
         sql = 'SELECT id, label, _source_backend FROM unified.events ORDER BY id'
         assert command('query', sql)['data']['rows'] == expected
-        assert command('query', 'SELECT version()')['data']['rows'] == [['v2.0.0']]
+        assert command('query', 'SELECT version()')['data']['rows'] == [['v2.0.1']]
         request = urllib.request.Request(f'http://127.0.0.1:{port}/v1/query', data=json.dumps({'sql': sql}).encode(), headers={'Content-Type': 'application/json'})
         with urllib.request.urlopen(request, timeout=30) as response:
             assert json.load(response)['rows'] == expected
@@ -89,7 +89,7 @@ enabled = true
         old_reader = duckdb.connect(str(native_path), read_only=True)
         assert old_reader.execute('SELECT * FROM events').fetchall() == [(2, 'duckdb-1.5.6')]
         old_reader.close()
-        print(json.dumps({'ok': True, 'seed_engine': duckdb.__version__, 'new_engine': '2.0.0', 'checks': ['legacy-v1-config', 'sqlite', 'duckdb-1.5.6-file', 'parquet-1.5.6-file', 'federated-view', 'cli-json-csv-jsonl-table', 'http-query', 'write-rejection', 'reload', 'restart', 'doctor', 'source-sha256-unchanged', 'old-engine-can-still-read']}))
+        print(json.dumps({'ok': True, 'seed_engine': duckdb.__version__, 'new_engine': '2.0.1', 'checks': ['legacy-v1-config', 'sqlite', 'duckdb-1.5.6-file', 'parquet-1.5.6-file', 'federated-view', 'cli-json-csv-jsonl-table', 'http-query', 'write-rejection', 'reload', 'restart', 'doctor', 'source-sha256-unchanged', 'old-engine-can-still-read']}))
     finally:
         if started:
             command('stop')
