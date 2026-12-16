@@ -1,5 +1,12 @@
 [advisories]
-ignore = []
+ignore = [
+  # Arrow 60.2.0 still requires chrono, and this maintenance advisory has no patched release.
+  { id = "RUSTSEC-2026-0543", reason = "Transitive through Arrow 60.2.0; no patched chrono release is available." },
+]
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+unused-ignored-advisory = "deny"
 
 [licenses]
 confidence-threshold = 0.93

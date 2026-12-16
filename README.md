@@ -24,7 +24,7 @@ You need Rust 1.89 or newer and a C++ toolchain.
 cargo install --path . --locked
 ```
 
-The executable contains DuckDB 2.0.0 and its Parquet support. On the first SQLite registration, DuckDB downloads its signed official `sqlite` extension into the user's DuckDB extension cache. Later starts load the cached extension; production images should warm that cache during provisioning if runtime network access is unavailable. Extension caches are specific to the engine version, so upgrading from DuckDB 1.5 requires a fresh SQLite extension download. Native DuckDB and Parquet sources do not need extension downloads.
+The executable contains DuckDB 2.0.1 and its Parquet support. On the first SQLite registration, DuckDB downloads its signed official `sqlite` extension into the user's DuckDB extension cache. Later starts load the cached extension; production images should warm that cache during provisioning if runtime network access is unavailable. Extension caches are specific to the engine version, so upgrading from DuckDB 1.5 requires a fresh SQLite extension download. Native DuckDB and Parquet sources do not need extension downloads.
 
 `duckdoor` currently targets macOS and Linux. By default its files live in the platform configuration directory. Set `DUCKDOOR_HOME` or pass `--home` to use another directory.
 
@@ -255,9 +255,9 @@ CI additionally runs `scripts/verify_upgrade.py` against the release binary on L
 uv run --no-project --with duckdb==1.5.6 python scripts/verify_upgrade.py target/release/duckdoor
 ```
 
-DuckDB is reviewed separately from other Dependabot updates. Its Rust crate encodes the engine version in the middle component (`1.20000.x` means DuckDB 2.0.0); the tilde requirement accepts binding fixes without silently changing the engine during a lockfile refresh. Keep the release-version regression test in sync when upgrading engines. Use `1.20000.1` or later in this series: `1.20000.0` mislabeled bundled builds as development versions and requested unavailable SQLite extensions.
+DuckDB is reviewed separately from other Dependabot updates. Its Rust crate encodes the engine version in the middle component (`1.20001.x` means DuckDB 2.0.1); the tilde requirement accepts binding fixes without silently changing the engine during a lockfile refresh. Keep the release-version regression test in sync when upgrading engines. Avoid `1.20000.0`: it mislabeled bundled builds as development versions and requested unavailable SQLite extensions.
 
-The Rust binding currently has a small [local compatibility patch](vendor/README.md) for scalar and nested SQL `NULL` values. Retain its regression tests when replacing it with a fixed upstream release.
+The scalar and nested SQL `NULL` regression tests guard the upstream fix introduced in duckdb-rs `1.20000.2`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 

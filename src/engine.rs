@@ -880,7 +880,7 @@ mod tests {
             .unwrap();
         // Development version labels make INSTALL request extensions by commit hash.
         // Update this assertion when deliberately upgrading the embedded engine.
-        assert_eq!(version, "v2.0.0");
+        assert_eq!(version, "v2.0.1");
     }
 
     #[test]
